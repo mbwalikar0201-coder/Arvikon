@@ -1,0 +1,212 @@
+/* Arvikon Global Enterprises - Brand Stylesheet */
+:root {
+  --primary: #1F0836;
+  --primary-light: #321154;
+  --accent: #6B21A8;
+  --accent-light: #A855F7;
+  --gold: #D97706;
+  --gold-hover: #B45309;
+  --bg-main: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --text-dark: #0F172A;
+  --text-muted: #64748B;
+  --border: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 25px -5px rgba(31,8,54,0.15);
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-family); background-color: var(--bg-main); color: var(--text-dark); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Navigation Bar */
+.navbar { background: var(--primary); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow-md); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF; font-weight: 700; font-size: 1.25rem; }
+.brand img { height: 45px; width: auto; border-radius: 4px; object-fit: contain; }
+.nav-links { display: flex; gap: 1.2rem; list-style: none; align-items: center; }
+.nav-links a { color: #E2E8F0; text-decoration: none; font-weight: 500; padding: 0.5rem 0.9rem; border-radius: 6px; transition: all 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: #FFFFFF; background: var(--accent); }
+.nav-cta { background: var(--gold); color: #FFFFFF !important; font-weight: 600; }
+.nav-cta:hover { background: var(--gold-hover) !important; }
+
+/* Main Layout & Containers */
+.container { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1rem; flex: 1; width: 100%; }
+
+/* Pure CSS Slideshow Carousel */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 3rem;
+  background: var(--primary);
+}
+
+.slideshow-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Radio button state toggles */
+.slideshow-container input[type="radio"] {
+  display: none;
+}
+
+#slide-1:checked ~ .slide-1,
+#slide-2:checked ~ .slide-2,
+#slide-3:checked ~ .slide-3 {
+  opacity: 1;
+  z-index: 1;
+}
+
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(31,8,54,0.35) 0%, rgba(15,2,28,0.85) 100%);
+}
+
+.slide-caption {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #FFFFFF;
+  padding: 2rem;
+  max-width: 800px;
+}
+
+.slide-caption h2 {
+  font-size: 2.2rem;
+  margin-bottom: 0.8rem;
+  color: #FFFFFF;
+}
+
+.slide-caption p {
+  font-size: 1.15rem;
+  color: #E2E8F0;
+  margin-bottom: 1.5rem;
+}
+
+/* Slideshow Navigation Dots & Arrows */
+.slideshow-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.slideshow-dots label {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#slide-1:checked ~ .slideshow-dots label[for="slide-1"],
+#slide-2:checked ~ .slideshow-dots label[for="slide-2"],
+#slide-3:checked ~ .slideshow-dots label[for="slide-3"] {
+  background: var(--gold);
+  width: 32px;
+  border-radius: 10px;
+}
+
+/* Navigation Arrow Labels */
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.4);
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s;
+  user-select: none;
+}
+.nav-arrow:hover { background: var(--accent); }
+
+#slide-1:checked ~ .arrow-slide-1,
+#slide-2:checked ~ .arrow-slide-2,
+#slide-3:checked ~ .arrow-slide-3 {
+  display: flex;
+}
+
+.arrow-prev { left: 15px; }
+.arrow-next { right: 15px; }
+
+/* Titles */
+.section-title { font-size: 2rem; color: var(--primary); text-align: center; font-weight: 700; margin-bottom: 0.5rem; }
+.section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 2.5rem; }
+
+/* Static Product Cards Grid */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+.product-card { background: var(--bg-card); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border); display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+.product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.product-card img { width: 100%; height: 220px; object-fit: cover; background: #E2E8F0; }
+.product-card-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+.product-tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+.product-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+.product-card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.2rem; flex-grow: 1; }
+.product-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; font-weight: 600; }
+.product-price { font-size: 1.1rem; color: var(--gold); }
+.product-moq { font-size: 0.85rem; color: var(--text-muted); }
+
+/* Buttons & Inputs */
+.btn { display: inline-block; padding: 0.7rem 1.4rem; border-radius: 6px; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; border: none; transition: background 0.2s; }
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: var(--primary); }
+.btn-gold { background: var(--gold); color: white; }
+.btn-gold:hover { background: var(--gold-hover); }
+.btn-block { width: 100%; }
+
+/* Form Container */
+.form-container { background: white; padding: 2.5rem; border-radius: 12px; box-shadow: var(--shadow-md); border: 1px solid var(--border); max-width: 700px; margin: 0 auto; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; color: var(--primary); }
+.form-control { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; font-family: inherit; }
+.form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(107,33,168,0.1); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* Contact Details Info Card */
+.contact-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.info-card { background: #F1F5F9; padding: 1.5rem; border-radius: 8px; text-align: center; border-top: 3px solid var(--accent); }
+.info-card h4 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem; }
+.info-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* Footer */
+footer { background: var(--primary); color: #CBD5E1; padding: 2.5rem 2rem 1.5rem; margin-top: auto; border-top: 4px solid var(--gold); }
+.footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-bottom: 1.5rem; }
+.footer-col h4 { color: white; font-size: 1.1rem; margin-bottom: 0.8rem; }
+.footer-col p, .footer-col a { color: #CBD5E1; text-decoration: none; display: block; margin-bottom: 0.4rem; font-size: 0.95rem; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom { text-align: center; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; }
+
+@media (max-width: 768px) {
+  .nav-links { gap: 0.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .slideshow-container { height: 320px; }
+  .slide-caption h2 { font-size: 1.6rem; }
+}

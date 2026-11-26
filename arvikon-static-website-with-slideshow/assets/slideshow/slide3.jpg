@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450">
+  <rect width="1200" height="450" fill="#321154"/>
+  <circle cx="600" cy="180" r="130" fill="rgba(255,255,255,0.08)"/>
+  <path d="M600 100 L635 170 L710 170 L650 215 L670 285 L600 240 L530 285 L550 215 L490 170 L565 170 Z" fill="rgba(255,255,255,0.18)"/>
+  <text x="50%" y="320" dominant-baseline="middle" text-anchor="middle" fill="#F59E0B" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="bold">Premium Dehydrated Produce & Spices</text>
+  <text x="50%" y="375" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="system-ui, -apple-system, sans-serif" font-size="22">High Quality Onion Flakes, Organic Turmeric & Flour</text>
+</svg>
