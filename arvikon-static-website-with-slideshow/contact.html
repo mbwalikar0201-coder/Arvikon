@@ -18,21 +18,21 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="products.html">Products</a></li>
       <li><a href="contact.html" class="active">Contact Us</a></li>
-      <li><a href="contact.html" class="nav-cta">Get Quote</a></li>
+      <!--<li><a href="contact.html" class="nav-cta">Get Quote</a></li> -->
     </ul>
   </nav>
 
   <main class="container">
-    <h1 class="section-title">Request a Formal Export Quote</h1>
+    <h1 class="section-title">Request a Formal Quote</h1>
     <p class="section-subtitle">Complete the form below to receive official FOB/CIF pricing proposals from our export desk</p>
 
     <div class="form-container">
       <!-- Offline Mailto Action Form -->
-      <form action="mailto:sales@arvikonglobal.com" method="post" enctype="text/plain">
+      <form id="quote-form" action="mailto:arvikon.importexport@gmail.com?subject=Export%20Quote%20Request" method="post" enctype="text/plain">
         <div class="form-row">
           <div class="form-group">
             <label for="name">Full Name *</label>
-            <input type="text" id="name" name="Full Name" class="form-control" required placeholder="John Doe">
+            <input type="text" id="name" name="Full Name" class="form-control" required placeholder="Your Name">
           </div>
           <div class="form-group">
             <label for="company">Company / Business Name *</label>
@@ -43,11 +43,11 @@
         <div class="form-row">
           <div class="form-group">
             <label for="email">Business Email *</label>
-            <input type="email" id="email" name="Email" class="form-control" required placeholder="buyer@company.com">
+            <input type="email" id="email" name="Email" class="form-control" required placeholder="abc@company.com">
           </div>
           <div class="form-group">
             <label for="phone">Phone / WhatsApp *</label>
-            <input type="tel" id="phone" name="Phone" class="form-control" required placeholder="+1 234 567 8900">
+            <input type="tel" id="phone" name="Phone" class="form-control" required placeholder="+91 99999 11111">
           </div>
         </div>
 
@@ -73,7 +73,13 @@
           <textarea id="message" name="Message Notes" class="form-control" rows="4" placeholder="Mention destination port (e.g. Jebel Ali / Hamburg), preferred packaging (25kg bags/drums), or specific HS requirements..."></textarea>
         </div>
 
+        <div class="form-honeypot" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
         <button type="submit" class="btn btn-gold btn-block">Send Email Quote Request</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
 
@@ -81,18 +87,18 @@
     <div class="contact-info-grid">
       <div class="info-card">
         <h4>Direct Email</h4>
-        <p>sales@arvikonglobal.com</p>
-        <p>export@arvikonglobal.com</p>
+        <p>arvikon.importexport@gmail.com</p>
+        <!-- <p>export@arvikonglobal.com</p> -->
       </div>
       <div class="info-card">
         <h4>Phone & WhatsApp</h4>
-        <p>+91 98765 43210</p>
+        <p>+91 77604 64026</p>
         <p>Mon - Sat: 9:00 AM - 6:00 PM IST</p>
       </div>
       <div class="info-card">
-        <h4>Corporate Office</h4>
+        <h4>Office Address</h4>
         <p>Solapur - Vijayapura Trade Corridor,</p>
-        <p>Karnataka / Maharashtra Region, India</p>
+        <p>Karnataka, India</p>
       </div>
     </div>
   </main>
@@ -108,6 +114,16 @@
           selectElem.value = productParam;
         }
       }
+
+      const quoteForm = document.getElementById('quote-form');
+      const websiteField = document.getElementById('website');
+      const formStatus = document.getElementById('form-status');
+      quoteForm.addEventListener('submit', (event) => {
+        if (websiteField.value.trim()) {
+          event.preventDefault();
+          formStatus.textContent = 'Your request could not be submitted. Please email arvikon.importexport@gmail.com directly.';
+        }
+      });
     });
   </script>
 
@@ -116,7 +132,8 @@
     <div class="footer-grid">
       <div class="footer-col">
         <h4>Arvikon Global Enterprises</h4>
-        <p>Premium Indian agricultural produce & dehydrated food exporter serving global commercial buyers.</p>
+        <p>We source, import, export and supply a wide range of agricultural commodities, industrial raw materials, machinery components and commercial products directly to factories, manufacturers, processing units and wholesalers.
+</p>
       </div>
       <div class="footer-col">
         <h4>Quick Links</h4>
@@ -126,8 +143,8 @@
       </div>
       <div class="footer-col">
         <h4>Contact Desk</h4>
-        <p>Email: sales@arvikonglobal.com</p>
-        <p>WhatsApp: +91 98765 43210</p>
+        <p>Email: arvikon.importexport@gmail.com</p>
+        <p>WhatsApp: +91 77604 64026</p>
       </div>
     </div>
     <div class="footer-bottom">
