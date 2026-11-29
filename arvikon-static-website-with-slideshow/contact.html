@@ -27,12 +27,12 @@
     <p class="section-subtitle">Complete the form below to receive official FOB/CIF pricing proposals from our export desk</p>
 
     <div class="form-container">
-      <!-- Offline Mailto Action Form -->
-      <form id="quote-form" action="mailto:arvikon.importexport@gmail.com?subject=Export%20Quote%20Request" method="post" enctype="text/plain">
+      <!-- EmailJS quote request form -->
+      <form id="quote-form">
         <div class="form-row">
           <div class="form-group">
             <label for="name">Full Name *</label>
-            <input type="text" id="name" name="Full Name" class="form-control" required placeholder="Your Name">
+            <input type="text" id="name" name="name" class="form-control" required placeholder="Your Name">
           </div>
           <div class="form-group">
             <label for="company">Company / Business Name *</label>
@@ -43,7 +43,7 @@
         <div class="form-row">
           <div class="form-group">
             <label for="email">Business Email *</label>
-            <input type="email" id="email" name="Email" class="form-control" required placeholder="abc@company.com">
+            <input type="email" id="email" name="email" class="form-control" required placeholder="abc@company.com">
           </div>
           <div class="form-group">
             <label for="phone">Phone / WhatsApp *</label>
@@ -56,9 +56,9 @@
             <label for="product">Selected Product *</label>
             <select id="product" name="Selected Product" class="form-control" required>
               <option value="">-- Select Product --</option>
-              <option value="Dehydrated Onion Flakes">Dehydrated Onion Flakes</option>
-              <option value="Organic Turmeric Finger">Organic Turmeric Finger</option>
-              <option value="Green Banana Flour">Green Banana Flour</option>
+              <!--<option value="Dehydrated Onion Flakes">Raw Corn</option>-->
+              <option value="Organic Turmeric Finger">Red Chilli</option>
+              <option value="Green Banana Flour">Raw Toor dal</option>
               <option value="General Commercial Inquiry">Other / General Export Inquiry</option>
             </select>
           </div>
@@ -72,6 +72,9 @@
           <label for="message">Port of Destination & Custom Instructions</label>
           <textarea id="message" name="Message Notes" class="form-control" rows="4" placeholder="Mention destination port (e.g. Jebel Ali / Hamburg), preferred packaging (25kg bags/drums), or specific HS requirements..."></textarea>
         </div>
+
+        <input type="hidden" id="emailjs-message" name="message">
+        <input type="hidden" id="emailjs-time" name="time">
 
         <div class="form-honeypot" aria-hidden="true">
           <label for="website">Leave this field empty</label>
@@ -118,10 +121,55 @@
       const quoteForm = document.getElementById('quote-form');
       const websiteField = document.getElementById('website');
       const formStatus = document.getElementById('form-status');
-      quoteForm.addEventListener('submit', (event) => {
+      const emailField = document.getElementById('email');
+      const emailjsMessageField = document.getElementById('emailjs-message');
+      const emailjsTimeField = document.getElementById('emailjs-time');
+      const submitButton = quoteForm.querySelector('button[type="submit"]');
+
+      quoteForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
         if (websiteField.value.trim()) {
-          event.preventDefault();
           formStatus.textContent = 'Your request could not be submitted. Please email arvikon.importexport@gmail.com directly.';
+          return;
+        }
+
+        if (!window.emailjs) {
+          formStatus.textContent = 'Email service is unavailable. Please email arvikon.importexport@gmail.com directly.';
+          return;
+        }
+
+        emailjsMessageField.value = [
+          `Full Name: ${document.getElementById('name').value.trim()}`,
+          `Company / Business Name: ${document.getElementById('company').value.trim()}`,
+          `Business Email: ${emailField.value.trim()}`,
+          `Phone / WhatsApp: ${document.getElementById('phone').value.trim()}`,
+          `Selected Product: ${document.getElementById('product').selectedOptions[0].text}`,
+          `Required Quantity: ${document.getElementById('quantity').value.trim()}`,
+          `Port of Destination & Custom Instructions: ${document.getElementById('message').value.trim() || 'Not provided'}`
+        ].join('\n');
+        emailjsTimeField.value = new Date().toLocaleString();
+        submitButton.disabled = true;
+        formStatus.textContent = 'Sending your request...';
+
+        try {
+          await window.emailjs.sendForm(
+            'service_21u6d6a',
+            'template_tthtyor',
+            quoteForm
+          );
+          quoteForm.reset();
+          formStatus.textContent = 'Your request was sent successfully. We will contact you soon.';
+        } catch (error) {
+          console.error('EmailJS failed to send the quote request.', error);
+          const errorDetail = error && typeof error.text === 'string'
+            ? error.text
+            : error && typeof error.message === 'string'
+              ? error.message
+              : 'Unknown EmailJS error';
+          formStatus.textContent = `Unable to send your request: ${errorDetail}. Please try again or email arvikon.importexport@gmail.com directly.`;
+        } finally {
+          submitButton.disabled = false;
         }
       });
     });
@@ -151,6 +199,11 @@
       &copy; 2026 Arvikon Global Enterprises. All Rights Reserved.
     </div>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  window.emailjs.init('w4W2VH93oYrtsguVN');
+</script>
 
 </body>
 </html>
